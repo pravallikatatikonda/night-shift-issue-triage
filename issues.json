@@ -13,5 +13,15 @@
         "title": "Add dark mode to the application",
         "category": "Feature Request",
         "priority": "Low"
+    },
+    {
+        "title": "Application login button is not working",
+        "category": "General Issue",
+        "priority": "Low"
+    },
+    {
+        "title": "Profile page crashes when opening settings",
+        "category": "Bug",
+        "priority": "High"
     }
 ]

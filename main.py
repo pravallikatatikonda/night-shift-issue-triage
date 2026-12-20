@@ -2,6 +2,38 @@
 import json
 import requests
 
+import os
+from github import Github,Auth
+
+def fetch_github_issues():
+    token = os.getenv("GITHUB_TOKEN")
+
+    if not token:
+        print("GitHub token not found!")
+        return
+
+    auth = Auth.Token(token)
+    github = Github(auth=auth)
+    repo = github.get_repo("pravallikatatikonda/night-shift-issue-triage")
+
+    issues = repo.get_issues(state="open")
+
+    print("\n===== GITHUB ISSUES =====")
+
+    for issue in issues:
+        if issue.pull_request is None:
+             print("\nProcessing:", issue.title)
+
+             category = categorize_issue(issue.title)
+             priority = detect_priority(issue.title)
+
+             print("Category:", category)
+             print("Priority:", priority)
+
+             if not is_duplicate(issue.title):
+                 save_issue(issue.title, category, priority)
+             else:
+                 print("Already processed. Skipping.")
 
 def ask_qwen(prompt):
     response = requests.post(
@@ -20,14 +52,21 @@ def ask_qwen(prompt):
 
 def categorize_issue(issue_title):
     prompt = f"""
-    Categorize this GitHub issue into:
+    Classify this issue into exactly one category:
     Bug, Feature Request, Documentation, General Issue.
+
+    A Bug means something is broken or not working.
 
     Issue: {issue_title}
 
-    Return only the category name.
+    Return only one category name.
     """
-    return ask_qwen(prompt)
+
+    result = ask_qwen(prompt)
+
+    print("Raw category response:", repr(result))
+
+    return result
 
 
 def detect_priority(issue_title):
@@ -130,4 +169,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    fetch_github_issues()
+    generate_report()
