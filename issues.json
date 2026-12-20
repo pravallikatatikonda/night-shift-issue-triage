@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Application crashes when I log in",
+        "category": "Bug",
+        "priority": "High"
+    },
+    {
+        "title": "Application crashes when I log in",
+        "category": "Bug",
+        "priority": "High"
+    },
+    {
+        "title": "Add dark mode to the application",
+        "category": "Feature Request",
+        "priority": "Low"
+    }
+]
