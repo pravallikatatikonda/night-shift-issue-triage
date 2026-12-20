@@ -23,5 +23,15 @@
         "title": "Profile page crashes when opening settings",
         "category": "Bug",
         "priority": "High"
+    },
+    {
+        "title": "Unable to click the login button",
+        "category": "Bug",
+        "priority": "Low"
+    },
+    {
+        "title": "Application login button is not working",
+        "category": "Bug",
+        "priority": "Low"
     }
 ]

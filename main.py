@@ -5,12 +5,13 @@ import requests
 import os
 from github import Github,Auth
 
-def fetch_github_issues():
-    token = os.getenv("GITHUB_TOKEN")
+import subprocess
 
-    if not token:
-        print("GitHub token not found!")
-        return
+def fetch_github_issues():
+    token = subprocess.check_output(
+        ["gh", "auth", "token"],
+        text=True
+    ).strip()
 
     auth = Auth.Token(token)
     github = Github(auth=auth)
@@ -91,12 +92,34 @@ def is_duplicate(issue_title):
     except FileNotFoundError:
         return False
 
-    new_title = issue_title.strip().lower()
-
     for issue in issues:
-        existing_title = issue["title"].strip().lower()
+        existing_title = issue["title"]
 
-        if new_title == existing_title:
+        prompt = f"""
+You are a GitHub issue duplicate detection assistant.
+
+Your task is to identify whether two issues describe the SAME problem.
+
+Existing issue: {existing_title}
+New issue: {issue_title}
+
+Important rules:
+1. Different wording does not mean different issues.
+2. Focus on the actual functionality or problem being reported.
+3. If both issues describe the same feature failure, consider them duplicates.
+4. Ignore minor differences in sentence structure.
+5. Do not mark issues as duplicates if they describe different problems.
+
+Answer with exactly one word:
+YES or NO.
+"""
+
+        result = ask_qwen(prompt).strip().upper()
+
+        print("Comparing:", existing_title)
+        print("AI similarity result:", result)
+
+        if result.startswith("YES"):
             return True
 
     return False
