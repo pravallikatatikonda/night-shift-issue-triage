@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/github-issue-triage.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/github-issue-triage.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "github-issue-triage-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "github-issue-triage-framework",
+            "role": "baseline",
+            "workflowId": "github-issue-triage-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/github-issue-triage-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "github-issue-triage-framework-github-issue-triage-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "github-issue-triage-framework",
+        "optimizer": "workflow",
+        "workflowId": "github-issue-triage-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/github-issue-triage-framework-github-issue-triage-workflow-workflow-eval.json"
+  ]
+}

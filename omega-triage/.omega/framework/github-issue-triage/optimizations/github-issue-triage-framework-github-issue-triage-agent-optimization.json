@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "github-issue-triage-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "github-issue-triage",
+            "bundleId": "github-issue-triage-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/github-issue-triage.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/github-issue-triage-framework-github-issue-triage-agent-eval.json"
+  ],
+  "id": "github-issue-triage-framework-github-issue-triage-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "github-issue-triage",
+        "bundleId": "github-issue-triage-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "github-issue-triage-workflow",
+  "name": "GitHub Issue Triage Workflow",
+  "description": "Engineering agent generated from builder brief. Signals: terminal. Brief: An AI-powered GitHub issue triage system that classifies issues, assigns priorities, and detects duplicates.",
+  "entryNodeIds": [
+    "input"
+  ],
+  "outputNodeId": "final",
+  "nodes": [
+    {
+      "id": "input",
+      "kind": "input",
+      "label": "User input",
+      "description": "Initial request or multimodal turn."
+    },
+    {
+      "id": "agent",
+      "kind": "agent",
+      "label": "GitHub Issue Triage",
+      "description": "Engineering agent generated from builder brief. Signals: terminal. Brief: An AI-powered GitHub issue triage system that classifies issues, assigns priorities, and detects duplicates.",
+      "config": {
+        "agent": {
+          "id": "github-issue-triage",
+          "name": "GitHub Issue Triage",
+          "instructions": "You are a GitHub Issue Triage Agent. Read the new issue title and description. Classify it as Bug, Feature Request, Documentation, or General Issue. Assign High, Medium, or Low priority based on the issue's impact and urgency. Return exactly three fields: Category, Priority, and Reason (one short sentence). Do not inspect files, repositories, or use tools. Do not detect duplicates. Do not invent details.",
+          "model": "ollama:qwen2.5:3b",
+          "description": "Engineering agent generated from builder brief. Signals: terminal. Brief: An AI-powered GitHub issue triage system that classifies issues, assigns priorities, and detects duplicates.",
+          "modalities": [
+            "text",
+            "file",
+            "event"
+          ],
+          "memory": {
+            "enabled": true,
+            "scopes": [
+              "agent",
+              "workspace",
+              "session"
+            ],
+            "kinds": [
+              "semantic",
+              "procedural",
+              "episodic"
+            ],
+            "topK": 12,
+            "contextBudget": 1800,
+            "writeUserMessages": true,
+            "writeAssistantMessages": true,
+            "tags": [
+              "engineering",
+              "terminal"
+            ]
+          },
+          "learning": {
+            "mode": "supervised",
+            "minConfidence": 0.84,
+            "promoteAfter": 4,
+            "scopes": [
+              "agent",
+              "workspace"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure",
+              "code-review"
+            ]
+          },
+          "sandbox": {
+            "mode": "local",
+            "root": ".omega/workspace",
+            "network": "none",
+            "timeoutMs": 120000,
+            "inheritEnv": false,
+            "commandAllowlist": [
+              "node",
+              "python3",
+              "pnpm",
+              "npm",
+              "git",
+              "rg"
+            ]
+          },
+          "guardrails": [
+            {
+              "id": "no-secrets",
+              "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+              "severity": "block",
+              "builtin": "secrets"
+            },
+            {
+              "id": "preserve-user-work",
+              "description": "Never revert unrelated user changes or delete unverified files.",
+              "severity": "warn"
+            },
+            {
+              "id": "test-before-finish",
+              "description": "Run relevant verification before declaring completion.",
+              "severity": "warn"
+            }
+          ],
+          "metadata": {
+            "omegaBuilderBrief": {
+              "source": "brief-compiler",
+              "brief": "An AI-powered GitHub issue triage system that classifies issues, assigns priorities, and detects duplicates.",
+              "category": "engineering",
+              "signals": [
+                "terminal"
+              ],
+              "tools": [
+                "terminal_exec",
+                "terminal_read",
+                "terminal_write",
+                "terminal_list"
+              ],
+              "skills": [
+                "repo-inspection",
+                "test-driven-debugging"
+              ],
+              "handoffs": [],
+              "recommendedTools": [
+                "terminal_exec",
+                "terminal_read",
+                "terminal_write",
+                "terminal_list"
+              ],
+              "recommendedSkills": [
+                "repo-inspection",
+                "test-driven-debugging"
+              ],
+              "recommendedHandoffs": [],
+              "guardrails": [
+                "no-secrets",
+                "preserve-user-work",
+                "test-before-finish"
+              ]
+            },
+            "omegaInit": {
+              "source": "omega init",
+              "brief": "An AI-powered GitHub issue triage system that classifies issues, assigns priorities, and detects duplicates.",
+              "generatedAt": "2026-12-20T05:42:33.650Z",
+              "sandboxMode": "local"
+            },
+            "omegaSchemaVersion": "2026-05-25",
+            "omegaSchemaArtifactKind": "agent_spec"
+          },
+          "tools": [
+          ],
+          "skills": [
+            "repo-inspection",
+            "test-driven-debugging"
+          ]
+        }
+      }
+    },
+    {
+      "id": "duplicate-agent",
+      "kind": "agent",
+      "label": "Duplicate Detection",
+      "description": "Checks whether a new GitHub issue describes an existing issue.",
+      "config": {
+      "agent": {
+        "id": "duplicate-detection",
+        "name": "Duplicate Detection",
+        "instructions": "You are a GitHub Duplicate Detection Agent. Compare the new issue with every existing issue. Focus on the underlying problem, not exact wording. Treat phrases such as 'not responding', 'not working', 'does not respond', and 'unable to click' as equivalent when they refer to the same feature. If the same feature has the same failure, return Duplicate: Yes. For example, 'Login button is not responding' and 'Application login button is not working' are duplicates. Return Duplicate: No only when the underlying problems are different. Return exactly two fields: Duplicate (Yes or No) and Reason (one short sentence).",
+        "model": "ollama:qwen2.5:3b"
+      },
+      "inputFrom": "input"
+    }
+  },
+    {
+      "id": "final",
+      "kind": "output",
+      "label": "Final output",
+      "description": "Stable workflow result returned to callers.",
+      "config": {
+        "inputFrom": "nodes.duplicate-agent"
+
+    }
+  }
+],
+  "edges": [
+  {
+    "id": "input-agent",
+    "source": "input",
+    "target": "agent",
+    "kind": "next"
+  },
+  {
+    "id": "agent-duplicate",
+    "source": "agent",
+    "target": "duplicate-agent",
+    "kind": "next"
+  },
+  {
+    "id": "duplicate-final",
+    "source": "duplicate-agent",
+    "target": "final",
+    "kind": "next"
+  }
+],
+  "metadata": {
+    "source": "omega-init",
+    "agentId": "github-issue-triage",
+    "modalities": [
+      "text",
+      "file",
+      "event"
+    ],
+    "tools": [],
+    "skills": [],
+    "handoffs": [],
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "workflow"
+  }
+}
